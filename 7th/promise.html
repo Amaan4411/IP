@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise in JS</title>
+</head>
+<body style="background-color: #202020; color: #fff;">
+<h3>THIS IS PROMISE IN JS</h3>
+
+<Script>
+let mypromise = new Promise(function(resolve, reject) {
+let workdone = true
+if (workdone)
+resolve("work was succesful")
+else
+reject("work failed")
+
+});
+
+mypromise
+    .then(msg=>document.write(msg))
+    .catch(err=>document.write(err))
+
+</Script>
+
+</body>
+</html>

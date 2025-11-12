@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO list in js</title>
+      <style>
+        .done { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body style="background-color: #202020; color: #fff;">
+
+<!-- --=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--- -->
+
+    
+<h4>TO-DO List in JS</h4>
+<input id="task" placeholder="new task">
+<button onclick="addtask()">ADD</button>
+<ul id="list"></ul>
+
+<!-- --=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--- -->
+
+<script>
+const task= document.getElementById('task')
+const list= document.getElementById('list')
+
+function addtask() {
+    const text = task.value.trim()
+    if (!text) return;
+
+    const li = document.createElement('li')
+    li.textContent = text
+    li.onclick  = () => li.classList.toggle("done")
+
+    const del = document.createElement('button')
+    del.textContent= 'delete'
+    del.onclick =   e=>{e.stopPropagation(); li.remove();};
+
+    li.append(" ",del)
+list.append(li)
+task.value=""
+
+}
+
+
+</script>
+
+<!-- --=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--- -->
+
+
+</body>
+</html>
